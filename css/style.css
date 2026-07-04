@@ -1,0 +1,15 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+#contenedor-resultados{
+    margin-top:20px;
+}
+
+#contenedor-resultados img{
+    width:250px;
+    margin:10px;
+    border-radius:10px;
+}
