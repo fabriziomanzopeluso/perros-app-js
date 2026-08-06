@@ -16,15 +16,55 @@ function render() {
     }
 }
 
-function buscar() {
+function buscarPerros() {
 
-    estado.raza = document.getElementById("raza").value;
+    estado.raza = document.getElementById("raza").value.toLowerCase();
 
-    estado.fotos = [
-        "https://tse4.mm.bing.net/th/id/OIP.Eyl8ic_Z3pyVt5LmrTpHLAHaEo?rs=1&pid=ImgDetMain&o=7&rm=3",
-        "https://www.k9web.com/wp-content/uploads/2022/09/side-view-of-beagle-dog.jpg",
-        "https://jacobsonkennel.com/wp-content/uploads/2023/07/BlueTick-Beagle-Male-1-1024x652.jpg"
-    ];
+    fetch(`https://dog.ceo/api/breed/${estado.raza}/images`)
+        .then(function(response) {
 
-    render();
+            if (!response.ok) {
+                throw new Error("Error " + response.status);
+            }
+
+            return response.json();
+
+        })
+        .then(function(datos) {
+
+            if (datos.status == "success") {
+
+                estado.fotos = datos.message;
+                render();
+
+            } else {
+
+                estado.fotos = [];
+                render();
+
+                let contenedor = document.getElementById("contenedor-resultados");
+
+                let mensaje = document.createElement("p");
+                mensaje.textContent = "La raza ingresada no existe.";
+
+                contenedor.appendChild(mensaje);
+            }
+
+        })
+        .catch(function(error) {
+
+            console.error("Error al realizar la petición:", error);
+
+            estado.fotos = [];
+            render();
+
+            let contenedor = document.getElementById("contenedor-resultados");
+
+            let mensaje = document.createElement("p");
+            mensaje.textContent = "Ocurrió un error al conectarse con la API.";
+
+            contenedor.appendChild(mensaje);
+
+        });
+
 }
